@@ -24,7 +24,7 @@ node scripts/check_runtime.js app/src/main/assets/index3d.html
 
 Pro Arbeitszyklus werden mindestens zwei kleine, abgeschlossene Ziele bearbeitet (mehr als eine Aufgabe pro Lauf) und gemeinsam validiert. Die finale Zeile bleibt `Ziel / Ergebnis / nächster Schritt`; im Feld `Ziel` stehen dann die mehreren Ziele.
 
-Die GitHub Action `.github/workflows/build-apk.yml` baut die APK und benennt sie ausschließlich `<VERSION>.apk` (z. B. `1.00.4.apk`, ohne `v`-Präfix und `-b<code>`-Suffix). `scripts/download-apk.sh <run-id>` lädt nur neue Versionen nach `/root/projects/FABELBATTLER/`.
+Die GitHub Action `.github/workflows/build-apk.yml` baut die APK und benennt sie ausschließlich `<VERSION>.apk` (z. B. `1.00.4.apk`, ohne `v`-Präfix und `-b<code>`-Suffix). `scripts/download-apk.sh <run-id>` zeigt nur den GitHub-Lauf und den Artifact-Namen; die APK bleibt auf GitHub. Ein lokaler Download nach `/root/projects/FABELBATTLER/` passiert nur mit `--download` bzw. `DOWNLOAD_APK=1` und ersetzt die dortige versionsbenannte APK. Andere APKs (z. B. Referenz-APKs) werden nicht angefasst.
 
 Für Balancing und gezielte Gegner-Szenarien gibt es `scripts/game_harness.js` (headless, ohne Gerät/WebGL):
 

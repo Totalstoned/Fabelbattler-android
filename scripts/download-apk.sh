@@ -5,13 +5,22 @@ GH_BIN="${GH_BIN:-gh}"
 REPO="${REPO:-Totalstoned/Fabelbattler-android}"
 WORKFLOW="${WORKFLOW:-build-apk.yml}"
 OUT_DIR="${PROJECT_APK_DIR:-/root/projects/FABELBATTLER}"
-RUN_ID="${1:-}"
-# Bei expliziter Run-ID wird die versionsbenannte APK immer aktualisiert;
-# ohne Run-ID bleibt das alte Skip-Verhalten (neueste Version wird nicht überschrieben).
-OVERWRITE=0
-if [ -n "$RUN_ID" ]; then
-  OVERWRITE=1
-fi
+
+# Standard: nur den GitHub-Lauf und den Artifact-Namen ausgeben. Die APK liegt
+# auf GitHub; ein lokaler Download passiert nur auf ausdruecklichen Wunsch
+# (`--download` oder DOWNLOAD_APK=1).
+RUN_ID=""
+DOWNLOAD="${DOWNLOAD_APK:-0}"
+for arg in "$@"; do
+  case "$arg" in
+    --download) DOWNLOAD=1 ;;
+    *) RUN_ID="$arg" ;;
+  esac
+done
+case "$DOWNLOAD" in
+  1|true|yes) DOWNLOAD=1 ;;
+  *) DOWNLOAD=0 ;;
+esac
 
 if [ -z "$RUN_ID" ]; then
   RUN_ID="$($GH_BIN run list --repo "$REPO" --workflow "$WORKFLOW" --status success --limit 1 --json databaseId --jq '.[0].databaseId')"
@@ -29,8 +38,30 @@ if [ -z "$ARTIFACT" ]; then
   exit 1
 fi
 
+RUN_URL="https://github.com/$REPO/actions/runs/$RUN_ID"
+if [ "$DOWNLOAD" -eq 0 ]; then
+  echo "APK auf GitHub: $RUN_URL ($ARTIFACT)"
+  exit 0
+fi
+
+# Optionaler lokaler Download: nur die aktuelle Version behalten, keine
+# Versionssammlung. Referenz-APKs (andere Namen) bleiben unberuehrt.
+prune_old() {
+  python3 - "$OUT_DIR" "$1" <<'PY'
+import pathlib, re, sys
+out = pathlib.Path(sys.argv[1])
+keep = sys.argv[2]
+pattern = re.compile(r'^\d+\.\d+\.\d+\.apk$')
+for p in sorted(out.glob('*.apk')):
+    if pattern.fullmatch(p.name) and p.name != keep:
+        p.unlink()
+        print('entfernt alte APK: ' + p.name)
+PY
+}
+
 TARGET="$OUT_DIR/$ARTIFACT"
-if [ -e "$TARGET" ] && [ "$OVERWRITE" -eq 0 ]; then
+if [ -e "$TARGET" ]; then
+  prune_old "$ARTIFACT"
   echo "$TARGET"
   exit 0
 fi
@@ -58,4 +89,5 @@ fi
 
 mkdir -p "$OUT_DIR"
 cp "$FILE" "$TARGET"
+prune_old "$ARTIFACT"
 echo "$TARGET"

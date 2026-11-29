@@ -477,3 +477,8 @@ Schritt 38: Version 1.24.0. Wenn die Kong-Kette einen weiteren Gegner
            direkt am Wesen sichtbar: ein bis drei Ringe unter dem Wesen und
            ebensoviele Punkte über dem Namensschild. Bosse sind goldfarben,
            Eliten pink. Kampfwerte ändern sich dadurch nicht.
+
+Schritt 39: Die APK liegt auf GitHub (Actions-Artifact). Im Fabelbattler-
+           Ordner werden keine Fabelbattler-APKs mehr abgelegt oder zum
+           Testen heruntergeladen; ältere Versionen sind entfernt. Andere
+           APKs, zum Beispiel die Referenz-APK, bleiben liegen.

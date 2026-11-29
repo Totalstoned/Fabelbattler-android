@@ -107,9 +107,9 @@ if [ "$MERGED" -gt 0 ]; then
   fi
   RUN="$($GH_BIN run list --repo "$GH_REPO" --workflow build-apk.yml --status success --limit 1 --json databaseId --jq '.[0].databaseId' 2>/dev/null || true)"
   if [ -n "$RUN" ]; then
-    GH_BIN="$GH_BIN" bash scripts/download-apk.sh "$RUN" >>"$LOG" 2>&1 || log "APK-Download nach PR-Integration fehlgeschlagen"
+    GH_BIN="$GH_BIN" bash scripts/download-apk.sh "$RUN" >>"$LOG" 2>&1 || log "GitHub-APK-Pruefung nach PR-Integration fehlgeschlagen"
   fi
-  log "$MERGED PR(s) integriert – externe Kopie und APK aktualisiert"
+  log "$MERGED PR(s) integriert – externe Kopie aktualisiert; APK liegt auf GitHub"
 else
   log "Keine integrationfähigen PRs"
 fi
