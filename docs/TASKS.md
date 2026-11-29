@@ -2,7 +2,7 @@
 
 Frühere Grafik-Ziele sind zurückgestellt. Neue Reihenfolge: Fähigkeiten, dann UI-Rückmeldung, dann optional Grafik.
 
-## Erledigt in 1.22.9 / 1.23.0 / 1.23.1 / 1.23.2 / 1.23.3 / 1.23.4 / 1.23.5 / 1.23.6 / 1.23.7 / 1.23.8 / 1.23.9
+## Erledigt in 1.22.9 / 1.23.0 / 1.23.1 / 1.23.2 / 1.23.3 / 1.23.4 / 1.23.5 / 1.23.6 / 1.23.7 / 1.23.8 / 1.23.9 / 1.24.0
 - [x] **82. Orientierung neu schreiben**: `/root/projects/FABELBATTLER/AGENTS.md`, `FRAGEN.md` und diese `TASKS.md` auf Mechanik zuerst umgestellt; Fragekatalog für 10-Minuten-Intervalle.
 - [x] **83. Godzilla-Atomstrahl**: `SPELLS.atomstrahl/multi_atom/schmelzstrahl` sind `charge=true`; `tickMechanics()` lädt, `castMechanic()` nutzt `sp.range + 2*charge` und `dmg*(1+0.6*charge)` plus Burn/Splash. Ladegrenze steigt mit Level/Boss/Elite (1–3 s). Check-Token `atomladung`.
 - [x] **84. King-Kong-Sturm**: `+50 %` Tempo für 4 s (`speedSurge`), Sturm auf das Ziel mit höchstem ATK, Spott 3 s und Kurz-Betäubung. Check-Token `koenig-kong-sturm`.
@@ -23,7 +23,8 @@ Frühere Grafik-Ziele sind zurückgestellt. Neue Reihenfolge: Fähigkeiten, dann
 - [x] **97. Feedback-Block 8**: Boss-Brecher unveraendert. Teamgroesse direkt im Menue (`menuTeamSize`, `setMenuTeamSize()`), Auswahl gilt auch nach `beginRun()`; der Info-Dialog hat kein Select mehr. Grafik: nasse Strassen mit Laternen-Spiegelung (`puddleGlowMat`, `userData.puddle`). Tokens `teamgroesse-direkt+pfuetzen`.
 - [x] **98. Direktentscheidung: CC0-Assets entfernt**: User-Wunsch „APK verkleinern“ nach dem Logo-Nachfragen. `universal_animation.glb`, `adventurer.glb`, 12 Modular-GLBs (~26 MB) und alle CC0-PNGs (~5,5 MB) sowie `GLTFLoader.js`/`SkeletonUtils.js` sind aus der APK raus. `makeUniversalRig()`/`setUniversalClip()` sind no-op-Stubs, `cc0Texture()` liefert nur noch prozedurale Fallbacks. Checks prüfen aktiv die Abwesenheit. Token `cc0-entfernt+prozedurale-texturen`. Die Block-9-Wahlen (Kong-Kette, Teamgröße im HUD, Evolutionsstufen sichtbar) sind dadurch zurückgestellt und offen.
 - [x] **99. Block 9 nachgeholt**: Kong-Kette umgesetzt (`stormTrail()` in `moveUnit()`, 22 % ATK × Evolutionsfaktor, `slow` 1,2 s / 20 %, ein Treffer pro Wesen pro Sturm; direkter Sturmgegner ist ausgenommen). Menü-Icons haben jetzt kleine Labels (`icon-item`). Grafik: fünf prozedurale Straßenbäume je Stadt (`cityTree`), keine Datei, keine Deckung/Reichweite. Tokens `kong-kette+icon-labels+stadtbaeume`. Sichtbare Evolutionsstufen bleiben offen.
-- [ ] **100. Nächster Frageblock**: Evolutionsstufen sichtbar, echter Screenshot, weitere Grafik oder Pause? erneut abfragen.
+- [x] **100. Feedback-Block 10**: Mechanik bleibt unverändert. Kong-Kette bekommt ein eigenes F/X (`⚡ Kong-Kette`, gelber Bodenring, Log-Eintrag), weil normale Menschen-Mobs sonst keine Schadenszahlen zeigen. Evolutionsstufen sichtbar: `evolutionStage()`/`evolutionColor()`, 1–3 Bodenringe und Punkte über dem Namensschild, Elite pink, Boss gold; `updateEvolutionVisual()` folgt Level/Tod. Tokens `kong-kette-fx+evolutionsstufen`.
+- [ ] **101. Nächster Frageblock**: echter Screenshot, weitere Grafik, UI-Detail oder Pause? erneut abfragen.
 
 ## Zurückgestellt (nicht verworfen)
 - Übrige 41 Wesen-Atlanten, weitere Stadt-Dekoration, echtes Sprite-/Engine-Upgrade.

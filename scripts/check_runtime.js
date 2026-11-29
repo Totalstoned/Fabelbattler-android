@@ -1893,6 +1893,13 @@ if (!html.includes('function makeUniversalRig(){ return null; }') ||
     !html.includes('lured ? 0xf472b6 : 0xfbbf24') ||
     !html.includes('function stormTrail') ||
     !html.includes('u.stormHits[boss.id] = true') ||
+    !html.includes('u.stormChainLogged = true') ||
+    !html.includes('Kong-Kette!') ||
+    !html.includes('function evolutionStage') ||
+    !html.includes('function makeEvolutionRings') ||
+    !html.includes('function makeEvolutionPips') ||
+    !html.includes('function updateEvolutionVisual') ||
+    !html.includes('updateEvolutionVisual(u,group)') ||
     !html.includes('Boss-Brecher ▼25 %') ||
     !html.includes('lampGlowMat') ||
     !html.includes('puddleGlowMat') ||
@@ -1962,7 +1969,16 @@ vm.runInContext(`(() => {
   t2.grid.gx = k.grid.gx+0.1; t2.grid.gy = k.grid.gy;
   const chainHp = t2.hp;
   moveUnit(k,1,0,b);
-  const kongChainOK = t2.hp < chainHp && hasStatus(t2,'slow') && !!k.stormHits[t2.id];
+  const kongChainOK = t2.hp < chainHp && hasStatus(t2,'slow') &&
+    !!k.stormHits[t2.id] && k.stormChainLogged === true;
+
+  const evoLow = createUnit('godzilla', 1, 'player'); evoLow.level = 1;
+  const evoMid = createUnit('godzilla', 1, 'player'); evoMid.level = 5;
+  const evoElite = createUnit('vampire', 1, 'enemy'); evoElite.level = 1; evoElite.isElite = true;
+  const evoBoss = createUnit('mothra', 1, 'enemy'); evoBoss.level = 1; evoBoss.isBoss = true;
+  globalThis.__evolutionCheck = evolutionStage(evoLow) === 1 &&
+    evolutionStage(evoMid) === 2 && evolutionStage(evoElite) === 2 &&
+    evolutionStage(evoBoss) === 3 && evolutionColor(evoBoss) === 0xffd166;
 
   const rHp = t.hp;
   const rumpel1 = castMechanic(r,t,b,SPELLS.goldspinnen) && t.hp < rHp;
@@ -1993,9 +2009,10 @@ vm.runInContext(`(() => {
     typeof updateVisuals === 'function';
 })();`, ctx);
 if (!vm.runInContext('globalThis.__mechanicCheck', ctx)) throw new Error('Neue Faehigkeiten wirken nicht (Atomladung/Sturm/Rumpel/Feen)');
+if (!vm.runInContext('globalThis.__evolutionCheck', ctx)) throw new Error('Evolutionsstufen werden nicht sichtbar abgebildet');
 if (!vm.runInContext('globalThis.__universalCheck', ctx)) throw new Error('CC0-Rig-Stubs fehlen oder laden doch Modelle');
 if (!vm.runInContext('globalThis.__statusIconCheck', ctx)) throw new Error('Status-Icon-Texturen fehlen oder werden nicht geteilt');
 if (!vm.runInContext('globalThis.__abilityLogCheck', ctx)) throw new Error('Faehigkeits-Log fehlt');
 if (!vm.runInContext('globalThis.__focusArrowCheck', ctx)) throw new Error('Fokus-Pfeil fehlt');
 
-console.log(`Runtime OK: ${path.relative(root, htmlPath)} (menu, sim ${simTicks} ticks/${simOutcomes.wins}W-${simOutcomes.losses}L, core trio, mobs 500/500, elite/boss+bossbar+ownBossBar, kampfstatus+mobs+elitenZaehler+besiegteGegner+heldenwarnung+teamHp+enemyHp+kein-mana+automatischer-kampf+gold+gold-gewinn+fokusHp+fokusName+fokusStatus+fokusCd+fokusAtk+fokusMeta+zielstatus+zielring+focus-quiet+status-formen, mob-treffer-impuls, draft3+reroll+filter+draft-luecken-markierung, items, krypto, stacks, bossbar-crit, sieg-toast, heal-btn, niederlage-toast, revive, timer ${timerText}, begegnung ${vm.runInContext('globalThis.__minMeetDist', ctx).toFixed(2)}, steinboden ${vm.runInContext('globalThis.__stoneTiles', ctx)}, vollbild ${vm.runInContext('globalThis.__fullGround', ctx)}, kamera-pan+modus, grosse-karte, startauswahl+reroll2/3/4+teamwachstum+portraits, ziel-cd, bigfoot-atlas, nachkampf-auswertung, hit-stop, wellen-vorschau, boss-relikte, menschen ${vm.runInContext('globalThis.__humanField40H', ctx)}:${vm.runInContext('globalThis.__humanField40M', ctx)} monster (Welle 40), ${vm.runInContext('globalThis.__signatureCount', ctx)} verschiedene faehigkeiten, ${vm.runInContext('globalThis.__habitatCount', ctx)} habitate, zufallskarte+stadt ${vm.runInContext('globalThis.__townStructures', ctx)} teile/${vm.runInContext('globalThis.__coverCells', ctx)} deckung, städte ${vm.runInContext('globalThis.__cityCounts', ctx)} deckungsfelder/${vm.runInContext('globalThis.__propsCount', ctx)} requisiten/${vm.runInContext('globalThis.__treeCount', ctx)} baeume/${vm.runInContext('globalThis.__skylineCounts', ctx)} skyline, ${vm.runInContext('globalThis.__attackModes', ctx)} angriffsformationen, kampfansicht+echte-pause+pause-kamera+pause-tap+hellere-stadt+labels-gestaffelt+startbild-entfernt+schadenszahlen+cc0-entfernt+prozedurale-texturen+cc0-atlas+21-kaiju+27-mythos-atlas+folklor-atlas+video-atlas+24-neue-atlanten+sonderwesen+atomladung+koenig-kong-sturm+feen-wald+rumpel-zauber+ladeleiste-3s+status-icons+faehigkeits-log+fokus-pfeil+boss-brecher+kong-kette+menue-einfacher+icon-labels+lampenlicht+teamgroesse-direkt+pfuetzen+stadtbaeume+panzer+prozedurale-stadt+stadt-requisiten+japan-city-details+schilder+ampeln+automaten+hochhaeuser+hafen+strommasten+skyline+neon+billboards+staub+fahrzeug-modelle+rotoren+3d-krallen+wildnis+hoehen-reichweite+begehbare-haeuser+garnison+helden-im-haus+menschen-erhoeht (${vm.runInContext('globalThis.__garrisonSlots', ctx)} Plätze))`);
+console.log(`Runtime OK: ${path.relative(root, htmlPath)} (menu, sim ${simTicks} ticks/${simOutcomes.wins}W-${simOutcomes.losses}L, core trio, mobs 500/500, elite/boss+bossbar+ownBossBar, kampfstatus+mobs+elitenZaehler+besiegteGegner+heldenwarnung+teamHp+enemyHp+kein-mana+automatischer-kampf+gold+gold-gewinn+fokusHp+fokusName+fokusStatus+fokusCd+fokusAtk+fokusMeta+zielstatus+zielring+focus-quiet+status-formen, mob-treffer-impuls, draft3+reroll+filter+draft-luecken-markierung, items, krypto, stacks, bossbar-crit, sieg-toast, heal-btn, niederlage-toast, revive, timer ${timerText}, begegnung ${vm.runInContext('globalThis.__minMeetDist', ctx).toFixed(2)}, steinboden ${vm.runInContext('globalThis.__stoneTiles', ctx)}, vollbild ${vm.runInContext('globalThis.__fullGround', ctx)}, kamera-pan+modus, grosse-karte, startauswahl+reroll2/3/4+teamwachstum+portraits, ziel-cd, bigfoot-atlas, nachkampf-auswertung, hit-stop, wellen-vorschau, boss-relikte, menschen ${vm.runInContext('globalThis.__humanField40H', ctx)}:${vm.runInContext('globalThis.__humanField40M', ctx)} monster (Welle 40), ${vm.runInContext('globalThis.__signatureCount', ctx)} verschiedene faehigkeiten, ${vm.runInContext('globalThis.__habitatCount', ctx)} habitate, zufallskarte+stadt ${vm.runInContext('globalThis.__townStructures', ctx)} teile/${vm.runInContext('globalThis.__coverCells', ctx)} deckung, städte ${vm.runInContext('globalThis.__cityCounts', ctx)} deckungsfelder/${vm.runInContext('globalThis.__propsCount', ctx)} requisiten/${vm.runInContext('globalThis.__treeCount', ctx)} baeume/${vm.runInContext('globalThis.__skylineCounts', ctx)} skyline, ${vm.runInContext('globalThis.__attackModes', ctx)} angriffsformationen, kampfansicht+echte-pause+pause-kamera+pause-tap+hellere-stadt+labels-gestaffelt+startbild-entfernt+schadenszahlen+cc0-entfernt+prozedurale-texturen+cc0-atlas+21-kaiju+27-mythos-atlas+folklor-atlas+video-atlas+24-neue-atlanten+sonderwesen+atomladung+koenig-kong-sturm+feen-wald+rumpel-zauber+ladeleiste-3s+status-icons+faehigkeits-log+fokus-pfeil+boss-brecher+kong-kette+kong-kette-fx+menue-einfacher+icon-labels+evolutionsstufen+lampenlicht+teamgroesse-direkt+pfuetzen+stadtbaeume+panzer+prozedurale-stadt+stadt-requisiten+japan-city-details+schilder+ampeln+automaten+hochhaeuser+hafen+strommasten+skyline+neon+billboards+staub+fahrzeug-modelle+rotoren+3d-krallen+wildnis+hoehen-reichweite+begehbare-haeuser+garnison+helden-im-haus+menschen-erhoeht (${vm.runInContext('globalThis.__garrisonSlots', ctx)} Plätze))`);
